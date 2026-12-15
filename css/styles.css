@@ -199,13 +199,8 @@ button { -webkit-tap-highlight-color: transparent; }
   transition: opacity 1.2s var(--ease) 1.5s, transform 2s cubic-bezier(.2, .9, .25, 1.08) 1.5s, filter 1.4s var(--ease) 1.5s;
 }
 .welcome.is-opening .gate__mono img { opacity: 1; transform: none; filter: blur(0) drop-shadow(0 6px 14px rgba(122, 98, 54, .25)); }
-.gate__mono-shine {
-  position: absolute; inset: 0;
-  -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: center; mask-position: center;
-  background: linear-gradient(105deg, transparent 38%, rgba(255, 252, 238, .95) 50%, transparent 62%) no-repeat;
-  background-size: 260% 100%; background-position: 160% 0; opacity: 0;
-}
-.welcome.is-opening .gate__mono-shine { animation: names-shine 1.6s ease-in-out 2.3s 1 forwards; }
+.gate__mono-shine { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.welcome.is-opening .gate__mono-shine { animation: shine-sweep 1.6s ease-in-out 2.3s 1 forwards; }
 @media (max-width: 640px) { .gate__mono { width: 54vw; } }
 .gate__door {
   position: absolute; top: 0; bottom: 0; width: 50%;
@@ -440,7 +435,7 @@ button { -webkit-tap-highlight-color: transparent; }
 
 /* ---------- Nombres (imagen) en portada ---------- */
 .hero__art { margin: 0 0 6px; }
-.names-art { position: relative; display: block; width: min(94vw, 780px); aspect-ratio: 3 / 1; margin: 0 auto; }
+.names-art { position: relative; display: block; width: min(100%, 780px); aspect-ratio: 3 / 1; margin: 0 auto; }
 .names-art__img {
   width: 100%; height: 100%; object-fit: contain;
   clip-path: inset(0 100% 0 0);
@@ -449,18 +444,19 @@ button { -webkit-tap-highlight-color: transparent; }
   transition: clip-path 2.8s cubic-bezier(.65, .05, .25, 1) .5s, filter 2.2s ease .6s, transform 3s var(--ease) .5s;
 }
 .is-open .names-art__img { clip-path: inset(0 0 0 0); filter: blur(0) drop-shadow(0 4px 18px rgba(0, 0, 0, .45)); transform: none; }
-.names-art__shine {
-  position: absolute; inset: 0;
-  -webkit-mask-size: contain; mask-size: contain;
-  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
-  -webkit-mask-position: center; mask-position: center;
-  background: linear-gradient(105deg, transparent 38%, rgba(255, 252, 238, .95) 50%, transparent 62%) no-repeat;
-  background-size: 260% 100%;
-  background-position: 160% 0;
-  opacity: 0;
+.names-art__shine { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.is-open .names-art__shine { animation: shine-sweep 6s ease-in-out 3.4s infinite; }
+/* Destello sin máscaras CSS (Safari en iPhone las pintaba como un recuadro blanco):
+   una copia más brillante de la misma imagen, visible solo dentro de una franja diagonal. */
+.gate__mono-shine, .names-art__shine, .crest__shine {
+  pointer-events: none; opacity: 0;
+  filter: brightness(1.9) saturate(.55);
+  -webkit-clip-path: polygon(-40% 0, -22% 0, -42% 100%, -60% 100%); clip-path: polygon(-40% 0, -22% 0, -42% 100%, -60% 100%);
 }
-.is-open .names-art__shine { animation: names-shine 6s ease-in-out 3.4s infinite; }
-@keyframes names-shine { 0% { background-position: 160% 0; opacity: 1; } 40%, 100% { background-position: -60% 0; opacity: 1; } }
+@keyframes shine-sweep {
+  0% { opacity: 1; -webkit-clip-path: polygon(-40% 0, -22% 0, -42% 100%, -60% 100%); clip-path: polygon(-40% 0, -22% 0, -42% 100%, -60% 100%); }
+  40%, 100% { opacity: 1; -webkit-clip-path: polygon(140% 0, 158% 0, 138% 100%, 120% 100%); clip-path: polygon(140% 0, 158% 0, 138% 100%, 120% 100%); }
+}
 .spark {
   position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px;
   background:
@@ -517,7 +513,8 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 .hero__frame { position: absolute; inset: 16px; border: 1px solid rgba(248, 245, 239, .4); pointer-events: none; }
 .hero__frame::before { content: ''; position: absolute; inset: 6px; border: 1px solid rgba(248, 245, 239, .18); }
-.hero__content { position: relative; padding: 0 28px calc(124px + env(safe-area-inset-bottom)); max-width: 760px; }
+.hero__content { position: relative; box-sizing: border-box; width: 100%; padding: 0 28px calc(124px + env(safe-area-inset-bottom)); max-width: 760px; }
+@media (max-width: 480px) { .hero__content { padding-left: 22px; padding-right: 22px; } }
 .hero .eyebrow { color: var(--champagne); }
 .hero__names {
   display: flex; flex-direction: column; align-items: center;
@@ -790,13 +787,8 @@ select.input {
 }
 .crest.is-visible .crest__glow { animation: crest-glow 4.5s ease-in-out 1.4s infinite; }
 @keyframes crest-glow { 0%, 100% { opacity: .35; transform: scale(.92); } 50% { opacity: .9; transform: scale(1.08); } }
-.crest__shine {
-  position: absolute; inset: 0; z-index: 3; pointer-events: none;
-  -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: center; mask-position: center;
-  background: linear-gradient(115deg, transparent 38%, rgba(255, 250, 232, .9) 50%, transparent 62%) no-repeat;
-  background-size: 260% 100%; background-position: 160% 0; opacity: 0;
-}
-.crest.is-visible .crest__shine { animation: names-shine 5.5s ease-in-out 2.6s infinite; }
+.crest__shine { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; object-fit: contain; }
+.crest.is-visible .crest__shine { animation: shine-sweep 5.5s ease-in-out 2.6s infinite; }
 .crest .spark { z-index: 4; }
 .footer__title { margin: 0 0 8px; font-family: var(--f-script); font-weight: 400; font-size: 60px; line-height: 1.1; color: var(--dorado); }
 .footer__msg { max-width: 32ch; margin: 0 auto 26px; font-style: italic; font-size: 21px; text-wrap: pretty; }
@@ -982,3 +974,7 @@ select.input {
   body > *:not(#app), #app > *:not(#pase-digital) { display: none !important; }
   .qrpass__actions, .qrpass__status { display: none !important; }
 }
+
+/* Nada debe ensanchar la página en el celular (los rayos del monograma final se recortan). */
+.footer { overflow: hidden; }
+html, body { max-width: 100%; overflow-x: clip; }

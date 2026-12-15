@@ -125,7 +125,7 @@
     const bg = `background-image:url('${esc(b.imagenSobre)}'), var(--marble)`;
     $('#welcome').innerHTML = `
       <div class="gate" id="envelope" aria-hidden="true">
-        <div class="gate__inside" style="background-image:url('${esc(b.marcoInterior)}'), var(--marble)">${b.imagenIniciales ? `<span class="gate__mono"><img src="${esc(b.imagenIniciales)}" alt=""><span class="gate__mono-shine" style="-webkit-mask-image:url('${esc(b.imagenIniciales)}');mask-image:url('${esc(b.imagenIniciales)}')"></span></span>` : `<span class="gate__script">${esc(C.novios.iniciales)}</span><small>${fmtDots(WEDDING)}</small>`}</div>
+        <div class="gate__inside" style="background-image:url('${esc(b.marcoInterior)}'), var(--marble)">${b.imagenIniciales ? `<span class="gate__mono"><img src="${esc(b.imagenIniciales)}" alt=""><img class="gate__mono-shine" src="${esc(b.imagenIniciales)}" alt=""></span>` : `<span class="gate__script">${esc(C.novios.iniciales)}</span><small>${fmtDots(WEDDING)}</small>`}</div>
         <div class="gate__door gate__door--l" style="${bg}"></div>
         <div class="gate__door gate__door--r" style="${bg}"></div>
         <div class="gate__ribbon gate__ribbon--l" style="background-image:url('${esc(b.imagenListones)}')"></div>
@@ -155,7 +155,7 @@
           <span class="sr-only">${esc(n.novia)} y ${esc(n.novio)}</span>
           <span class="names-art" aria-hidden="true">
             <img class="names-art__img" src="${esc(p.imagenNombres)}" alt="" fetchpriority="high" decoding="async">
-            <span class="names-art__shine" style="-webkit-mask-image:url('${esc(p.imagenNombres)}');mask-image:url('${esc(p.imagenNombres)}')"></span>
+            <img class="names-art__shine" src="${esc(p.imagenNombres)}" alt="" decoding="async">
             <i class="spark" style="left:27%;top:4%;--t:0s"></i>
             <i class="spark" style="left:76%;top:3%;--t:.9s"></i>
             <i class="spark" style="left:36%;top:55%;--t:1.7s"></i>
@@ -439,7 +439,7 @@
         <span class="crest__rays"></span>
         <span class="crest__glow"></span>
         <img class="crest__img" src="${esc(c.imagenMonograma)}" alt="" loading="lazy" decoding="async">
-        <span class="crest__shine" style="-webkit-mask-image:url('${esc(c.imagenMonograma)}');mask-image:url('${esc(c.imagenMonograma)}')"></span>
+        <img class="crest__shine" src="${esc(c.imagenMonograma)}" alt="" loading="lazy" decoding="async">
         <i class="spark" style="left:36%;top:2%;--t:.4s"></i>
         <i class="spark" style="left:64%;top:2%;--t:1.6s"></i>
         <i class="spark" style="left:42%;top:36%;--t:2.6s"></i>
