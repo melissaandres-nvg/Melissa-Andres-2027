@@ -1,0 +1,9 @@
+Coloca aquí tus fotografías con estos nombres (o cambia las rutas en js/config.js):
+
+portada.webp      Foto principal de los novios (vertical, mín. 1600 px de alto)
+iglesia.webp      Fachada o interior de la iglesia (vertical 3:4)
+recepcion.webp    Salón o hacienda (vertical 3:4)
+novios-01.webp … novios-06.webp   Galería
+og-imagen.jpg     Imagen para compartir en WhatsApp (1200 × 630 px)
+
+Mientras no existan, la invitación muestra un marcador con el nombre del archivo.

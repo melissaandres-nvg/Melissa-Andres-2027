@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es-MX" class="tx">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Nuestra boda</title>
+  <meta name="theme-color" content="#F8F5EF">
+
+  <!-- ============================================================
+       OPEN GRAPH (vista previa al compartir por WhatsApp)
+       WhatsApp no ejecuta JavaScript, por eso estos datos se editan
+       aquí. Usa la URL COMPLETA de tu sitio en og:image y og:url.
+       Imagen recomendada: JPG de 1200 × 630 px, menos de 300 KB.
+       ============================================================ -->
+  <meta name="description" content="Melissa & Andrés · 9 de enero de 2027 · Taxco de Alarcón, Gro.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:title" content="Melissa & Andrés · Nuestra boda">
+  <meta property="og:description" content="Tenemos el honor de invitarte a nuestra boda. 9 de enero de 2027.">
+  <meta property="og:image" content="https://melissaandres-nvg.github.io/Melissa-Andres-2027/assets/images/og-imagen.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://melissaandres-nvg.github.io/Melissa-Andres-2027/">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- Texturas de lujo (barroco, lino y filigrana). Para desactivarlas quita la clase "tx" de <html>. -->
+  <link rel="stylesheet" href="css/texturas.css">
+</head>
+<body class="is-locked">
+  <div id="welcome" class="welcome marble" role="dialog" aria-modal="true" aria-label="Bienvenida"></div>
+  <main id="app"></main>
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Galería" aria-hidden="true"></div>
+  <div id="player" class="player"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <audio id="bg-audio" preload="none" playsinline></audio>
+  <noscript><p style="padding:40px;text-align:center;font-family:Georgia,serif">Para ver la invitación, activa JavaScript en tu navegador.</p></noscript>
+  <script src="js/config.js"></script>
+  <script src="js/invitados.js"></script>
+  <script src="js/datos.js"></script>
+  <script src="vendor/qrcode.min.js"></script>
+  <script src="js/pase-qr.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

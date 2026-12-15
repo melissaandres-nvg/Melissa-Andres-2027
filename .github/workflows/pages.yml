@@ -1,0 +1,37 @@
+# Publica el sitio en GitHub Pages cada vez que se sube un cambio a main.
+# Antes de publicar se detiene si encuentra respaldos privados o una clave service_role.
+name: Publicar invitación
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Revisión de seguridad
+        run: |
+          if ls invitados-respaldo-*.json reporte-final-*.csv historial-accesos-*.csv contingencia-*.csv 2>/dev/null | grep -q .; then
+            echo "Hay respaldos o reportes privados en el repositorio. Elimínalos antes de publicar."; exit 1; fi
+          if grep -rIl --exclude-dir=.git -e 'service_role' -e 'SUPABASE_SERVICE' . | grep -v -e 'README.md' -e 'PUBLICAR.md' -e 'config.js' -e 'esquema.sql' -e 'pages.yml' -e '.gitignore' | grep -q .; then
+            echo "Se encontró una posible clave service_role. Nunca la publiques."; exit 1; fi
+          node -e "const m=require('fs').readFileSync('js/config.js','utf8').match(/anonKey:\s*'([^']*)'/); const k=m?m[1]:''; if(k.startsWith('sb_secret_')){console.error('js/config.js tiene una clave secreta. Usa la publishable/anon.');process.exit(1)} const parts=k.split('.'); if(parts.length===3){const p=JSON.parse(Buffer.from(parts[1],'base64url').toString()); if(p.role!=='anon'){console.error('La clave de js/config.js no es la anon public (rol: '+p.role+').');process.exit(1)}}"
+      - name: Pruebas de las reglas de acceso
+        run: node tests/acceso-logica.test.js
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deploy
+        uses: actions/deploy-pages@v4

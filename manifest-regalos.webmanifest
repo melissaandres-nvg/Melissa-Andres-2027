@@ -1,0 +1,26 @@
+{
+  "name": "Entrega de regalos · Melissa & Andrés",
+  "short_name": "Regalos M&A",
+  "description": "Registro de regalos con el mismo QR del pase.",
+  "lang": "es-MX",
+  "start_url": "./regalos.html",
+  "scope": "./regalos.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F8F5EF",
+  "theme_color": "#2B2418",
+  "icons": [
+    {
+      "src": "assets/icons/regalos-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icons/regalos-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

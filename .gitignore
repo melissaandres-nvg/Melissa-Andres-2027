@@ -1,0 +1,14 @@
+# Credenciales y archivos privados: nunca se suben
+.env
+.env.*
+*.pem
+*service_role*
+invitados-respaldo-*.json
+reporte-final-*.csv
+historial-accesos-*.csv
+contingencia-*.csv
+pase-*.png
+pase-*.pdf
+.DS_Store
+node_modules/
+__pycache__/

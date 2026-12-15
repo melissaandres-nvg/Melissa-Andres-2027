@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Panel de invitados · Melissa & Andrés</title>
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <!-- ============================================================
+       PANEL DE ADMINISTRACIÓN DE INVITADOS Y PASES
+       Uso interno. La invitación pública no enlaza a esta página.
+       ============================================================ -->
+  <header class="bar">
+    <div class="bar__brand">
+      <span class="bar__mono" aria-hidden="true">M&amp;A</span>
+      <div>
+        <h1>Panel de invitados</h1>
+        <p>Melissa &amp; Andrés · 09 · 01 · 2027</p>
+      </div>
+    </div>
+    <div class="bar__actions">
+      <span class="mode" id="mode"></span>
+      <a class="btn btn--ghost" id="btn-acceso" href="../acceso.html" target="_blank" rel="noopener" hidden>Control de acceso</a>
+      <a class="btn btn--ghost" id="btn-regalos" href="../regalos.html" target="_blank" rel="noopener" hidden>Entrega de regalos</a>
+      <button type="button" class="btn btn--ghost" id="btn-roles" hidden>Usuarios</button>
+      <button type="button" class="btn btn--ghost" id="btn-audit" hidden>Auditoría</button>
+      <button type="button" class="btn btn--ghost" id="btn-settings">Ajustes</button>
+      <button type="button" class="btn btn--ghost" id="btn-logout" hidden>Salir</button>
+    </div>
+  </header>
+  <p class="notice" id="notice" hidden></p>
+
+  <!-- Acceso (solo modalidad en línea) -->
+  <section class="login" id="login" hidden>
+    <form class="card login__card" id="login-form">
+      <h2>Acceso al panel</h2>
+      <label class="lbl" for="login-email">Correo</label>
+      <input class="input" id="login-email" type="email" autocomplete="username" required>
+      <label class="lbl" for="login-pass">Contraseña</label>
+      <input class="input" id="login-pass" type="password" autocomplete="current-password" required>
+      <button type="submit" class="btn btn--gold btn--block">Entrar</button>
+      <p class="err" id="login-err" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <main class="main" id="panel" hidden>
+    <!-- Control de acceso en tiempo real (solo en línea) -->
+    <section class="card dash" id="dash" aria-labelledby="dash-title" hidden>
+      <div class="dash__head">
+        <div>
+          <h2 id="dash-title">Control del evento · en vivo</h2>
+          <p class="hint" id="dash-live">Conectando…</p>
+        </div>
+        <div class="row">
+          <button type="button" class="btn btn--sm" id="btn-rep-csv">Reporte final CSV</button>
+          <button type="button" class="btn btn--sm" id="btn-log-csv">Historial CSV</button>
+        </div>
+      </div>
+      <div class="kpis kpis--dash" id="dash-kpis"></div>
+      <div class="dash__grid">
+        <div>
+          <h3>Ingresos por hora</h3>
+          <div class="chart" id="dash-chart"></div>
+        </div>
+        <div>
+          <h3>Historial de movimientos en vivo</h3>
+          <ul class="feed" id="dash-feed"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Indicadores -->
+    <section class="kpis" id="kpis" aria-label="Indicadores"></section>
+
+    <section class="card cap" aria-label="Capacidad del evento">
+      <div class="cap__head">
+        <h2>Capacidad del evento</h2>
+        <p id="cap-text"></p>
+      </div>
+      <div class="cap__bar" aria-hidden="true">
+        <span class="cap__assigned" id="cap-assigned"></span>
+        <span class="cap__confirmed" id="cap-confirmed"></span>
+      </div>
+      <ul class="cap__legend">
+        <li><i class="dot dot--confirmed"></i>Confirmados</li>
+        <li><i class="dot dot--assigned"></i>Asignados</li>
+        <li><i class="dot"></i>Disponibles</li>
+      </ul>
+    </section>
+
+    <!-- Tabla -->
+    <section class="card">
+      <div class="toolbar">
+        <div class="toolbar__field toolbar__search">
+          <label class="lbl" for="f-q">Buscar</label>
+          <input class="input" id="f-q" type="search" placeholder="Nombre o código">
+        </div>
+        <div class="toolbar__field">
+          <label class="lbl" for="f-tipo">Tipo</label>
+          <select class="input" id="f-tipo"><option value="">Todos</option></select>
+        </div>
+        <div class="toolbar__field">
+          <label class="lbl" for="f-estado">Estado</label>
+          <select class="input" id="f-estado"><option value="">Todos</option></select>
+        </div>
+        <button type="button" class="btn btn--gold toolbar__new" id="btn-new">+ Nuevo invitado</button>
+      </div>
+      <p class="count" id="count"></p>
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr><th>Invitado</th><th>Tipo</th><th class="num">Pases</th><th class="num">Confirmados</th><th class="num" id="th-ing" hidden>Ingresaron</th><th>Estado</th><th><span class="sr-only">Acciones</span></th></tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p class="empty" id="empty" hidden>No hay invitados con esos filtros.</p>
+    </section>
+
+    <!-- Datos -->
+    <section class="card data">
+      <h2>Respaldo y publicación</h2>
+      <div class="data__grid">
+        <div>
+          <h3>Respaldo completo (JSON)</h3>
+          <p>Incluye estados, confirmaciones, teléfonos y notas. Guárdalo en un lugar privado.</p>
+          <div class="row">
+            <button type="button" class="btn" id="btn-export-json">Exportar JSON</button>
+            <label class="btn" for="file-import">Importar JSON</label>
+            <input type="file" id="file-import" accept="application/json,.json" hidden>
+          </div>
+        </div>
+        <div id="publish-box">
+          <h3>Publicar en la invitación</h3>
+          <p id="publish-text"></p>
+          <div class="row">
+            <button type="button" class="btn btn--dark" id="btn-export-js">Exportar invitados.js</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Editor -->
+  <dialog class="dlg" id="dlg-edit" aria-labelledby="edit-title">
+    <form class="dlg__inner" id="edit-form" novalidate>
+      <header class="dlg__head">
+        <h2 id="edit-title">Nuevo invitado</h2>
+        <button type="button" class="x" data-close aria-label="Cerrar">&times;</button>
+      </header>
+      <div class="dlg__body">
+        <fieldset class="group">
+          <legend>Invitación</legend>
+          <div class="f">
+            <label class="lbl" for="e-nombres">Nombres <span class="opt">uno por línea</span></label>
+            <textarea class="input" id="e-nombres" rows="3" placeholder="Familia Hernández&#10;o un nombre por línea" required></textarea>
+            <p class="err" id="e-nombres-err"></p>
+          </div>
+          <div class="f2">
+            <div class="f">
+              <label class="lbl" for="e-tipo">Tipo de invitado</label>
+              <select class="input" id="e-tipo"></select>
+            </div>
+            <div class="f">
+              <label class="lbl" for="e-pases">Pases asignados</label>
+              <div class="mini-stepper">
+                <button type="button" data-pstep="-1" aria-label="Un pase menos">&minus;</button>
+                <input class="input" id="e-pases" type="number" min="1" max="50" inputmode="numeric" value="1">
+                <button type="button" data-pstep="1" aria-label="Un pase más">+</button>
+              </div>
+              <p class="hint" id="e-cap-hint"></p>
+            </div>
+          </div>
+          <div class="f">
+            <label class="lbl" for="e-codigo">Código del enlace</label>
+            <div class="row row--nowrap">
+              <input class="input mono" id="e-codigo" readonly>
+              <button type="button" class="btn" id="e-regen">Regenerar</button>
+            </div>
+            <p class="hint">Al regenerarlo, el enlace anterior deja de funcionar.</p>
+          </div>
+          <label class="check"><input type="checkbox" id="e-activo" checked> Enlace activo</label>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend>Personalización <span class="opt">opcional</span></legend>
+          <div class="f2">
+            <div class="f"><label class="lbl" for="e-saludo">Saludo</label><input class="input" id="e-saludo" placeholder="Queridos"></div>
+            <div class="f"><label class="lbl" for="e-telefono">WhatsApp del invitado</label><input class="input" id="e-telefono" inputmode="tel" placeholder="5215512345678"></div>
+          </div>
+          <div class="f"><label class="lbl" for="e-titulo">Título</label><input class="input" id="e-titulo"></div>
+          <div class="f"><label class="lbl" for="e-mensaje">Mensaje personalizado</label><textarea class="input" id="e-mensaje" rows="3"></textarea><p class="hint">Si lo dejas vacío se usa el mensaje del tipo. Puedes usar {nombres}.</p></div>
+          <div class="f"><label class="lbl" for="e-imagen">Fotografía (ruta)</label><input class="input" id="e-imagen" placeholder="assets/images/padrinos/lazo.webp"></div>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend>Seguimiento <span class="opt">privado</span></legend>
+          <div class="f2">
+            <div class="f"><label class="lbl" for="e-estado">Estado</label><select class="input" id="e-estado"></select></div>
+            <div class="f"><label class="lbl" for="e-confirmados">Pases confirmados</label><input class="input" id="e-confirmados" type="number" min="0" max="50" inputmode="numeric" value="0"><p class="err" id="e-conf-err"></p></div>
+          </div>
+          <div class="f"><label class="lbl" for="e-asistentes">Nombres de asistentes</label><input class="input" id="e-asistentes"></div>
+          <div class="f"><label class="lbl" for="e-mnovios">Mensaje recibido</label><textarea class="input" id="e-mnovios" rows="2"></textarea></div>
+          <div class="f"><label class="lbl" for="e-notas">Notas internas</label><textarea class="input" id="e-notas" rows="2"></textarea></div>
+          <div class="f"><label class="lbl" for="e-obs">Observaciones para el control de acceso</label><input class="input" id="e-obs" maxlength="300" placeholder="Ej. Llegarán en dos grupos · requiere silla de ruedas"><p class="hint">Las ve el personal de acceso al escanear el pase.</p></div>
+        </fieldset>
+      </div>
+      <footer class="dlg__foot">
+        <button type="button" class="btn btn--danger" id="e-delete">Eliminar</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn" data-close>Cancelar</button>
+        <button type="submit" class="btn btn--gold">Guardar</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Vista previa -->
+  <dialog class="dlg dlg--preview" id="dlg-preview" aria-labelledby="prev-title">
+    <div class="dlg__inner">
+      <header class="dlg__head">
+        <h2 id="prev-title">Vista previa</h2>
+        <button type="button" class="x" data-close aria-label="Cerrar">&times;</button>
+      </header>
+      <div class="dlg__body">
+        <div class="phone"><iframe id="preview" title="Vista previa de la invitación" src="about:blank"></iframe></div>
+        <p class="hint center">Toca el sello dentro de la vista previa para abrirla.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Ajustes -->
+  <dialog class="dlg" id="dlg-settings" aria-labelledby="set-title">
+    <form class="dlg__inner" id="settings-form">
+      <header class="dlg__head">
+        <h2 id="set-title">Ajustes</h2>
+        <button type="button" class="x" data-close aria-label="Cerrar">&times;</button>
+      </header>
+      <div class="dlg__body">
+        <div class="f">
+          <label class="lbl" for="s-base">Dirección pública de la invitación</label>
+          <input class="input" id="s-base" type="url" placeholder="https://usuario.github.io/boda/">
+          <p class="hint">Se usa para generar los enlaces. Se guarda en este navegador.</p>
+        </div>
+        <div class="f">
+          <label class="lbl" for="s-msg">Mensaje para compartir por WhatsApp</label>
+          <textarea class="input" id="s-msg" rows="7"></textarea>
+          <p class="hint">Variables: {nombres}, {pases}, {participacion}, {enlace}.</p>
+        </div>
+        <p class="hint">Capacidad del evento y modalidad de datos: se cambian en <code>js/config.js</code> → <code>datos</code>.</p>
+      </div>
+      <footer class="dlg__foot">
+        <button type="button" class="btn" id="s-reset">Restaurar mensaje</button>
+        <span class="spacer"></span>
+        <button type="submit" class="btn btn--gold">Guardar</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Pase QR de un invitado -->
+  <dialog class="dlg" id="dlg-qr" aria-labelledby="qr-title">
+    <div class="dlg__inner">
+      <header class="dlg__head">
+        <h2 id="qr-title">Pase QR</h2>
+        <button type="button" class="x" data-close aria-label="Cerrar">&times;</button>
+      </header>
+      <div class="dlg__body">
+        <div class="qrbox" id="qr-box"></div>
+        <dl class="qrdata" id="qr-data"></dl>
+        <div class="row center-row">
+          <button type="button" class="btn btn--sm" id="qr-png">Descargar PNG</button>
+          <button type="button" class="btn btn--sm" id="qr-pdf">Descargar PDF</button>
+        </div>
+        <fieldset class="group">
+          <legend>Administrar código</legend>
+          <p class="hint">Cancelar bloquea el acceso con este QR. Regenerar crea un código nuevo: el anterior deja de funcionar y el invitado verá el nuevo en su invitación.</p>
+          <div class="row">
+            <button type="button" class="btn btn--danger" id="qr-cancel">Cancelar QR</button>
+            <button type="button" class="btn" id="qr-reactivate">Reactivar QR</button>
+            <button type="button" class="btn" id="qr-regen">Regenerar QR</button>
+          </div>
+        </fieldset>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Accesos de un invitado y corrección -->
+  <dialog class="dlg" id="dlg-acc" aria-labelledby="acc-title">
+    <form class="dlg__inner" id="acc-form" novalidate>
+      <header class="dlg__head">
+        <h2 id="acc-title">Accesos</h2>
+        <button type="button" class="x" data-close aria-label="Cerrar">&times;</button>
+      </header>
+      <div class="dlg__body">
+        <p id="acc-sum"></p>
+        <ul class="feed" id="acc-hist"></ul>
+        <fieldset class="group">
+          <legend>Corregir ingresos</legend>
+          <div class="f2">
+            <div class="f"><label class="lbl" for="acc-n">Personas ingresadas</label><input class="input" id="acc-n" type="number" min="0" inputmode="numeric"></div>
+            <div class="f"><label class="lbl" for="acc-motivo">Motivo (obligatorio)</label><input class="input" id="acc-motivo" maxlength="300" placeholder="Ej. Se registró por error"></div>
+          </div>
+          <p class="err" id="acc-err"></p>
+          <p class="hint">La corrección queda en el historial y en la auditoría con tu usuario.</p>
+        </fieldset>
+        <fieldset class="group">
+          <legend>Regalos</legend>
+          <p id="acc-reg-sum" class="hint"></p>
+          <div class="f2">
+            <div class="f"><label class="lbl" for="acc-reg-n">Total de regalos</label><input class="input" id="acc-reg-n" type="number" min="0" max="100" inputmode="numeric"></div>
+            <div class="f"><label class="lbl" for="acc-reg-motivo">Motivo de la corrección</label><input class="input" id="acc-reg-motivo" maxlength="200" placeholder="Ej. Se registró dos veces"></div>
+          </div>
+          <p class="err" id="acc-reg-err"></p>
+          <button type="button" class="btn" id="acc-reg-save">Corregir regalos</button>
+        </fieldset>
+      </div>
+      <footer class="dlg__foot">
+        <span class="spacer"></span>
+        <button type="button" class="btn" data-close>Cerrar</button>
+        <button type="submit" class="btn btn--gold">Guardar corrección</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Usuarios y roles -->
+  <dialog class="dlg" id="dlg-roles" aria-labelledby="roles-title">
+    <form class="dlg__inner" id="roles-form" novalidate>
+      <header class="dlg__head">
+        <h2 id="roles-title">Usuarios y roles</h2>
+        <button type="button" class="x" data-close aria-label="Cerrar">&times;</button>
+      </header>
+      <div class="dlg__body">
+        <p class="hint">1) Crea la cuenta en Supabase → Authentication → Users → Add user (marca «Auto Confirm User»). 2) Asígnale aquí su rol con el mismo correo.</p>
+        <ul class="feed" id="roles-list"></ul>
+        <fieldset class="group">
+          <legend>Asignar rol</legend>
+          <div class="f2">
+            <div class="f"><label class="lbl" for="r-email">Correo</label><input class="input" id="r-email" type="email" required></div>
+            <div class="f"><label class="lbl" for="r-nombre">Nombre <span class="opt">opcional</span></label><input class="input" id="r-nombre" maxlength="60"></div>
+          </div>
+          <div class="f"><label class="lbl" for="r-rol">Rol</label>
+            <select class="input" id="r-rol"><option value="operador">Operador de acceso (escanea y registra ingresos)</option><option value="regalos">Operador de regalos (registra la entrega de regalos)</option><option value="admin">Administrador (control completo)</option></select>
+          </div>
+          <p class="err" id="r-err"></p>
+        </fieldset>
+      </div>
+      <footer class="dlg__foot">
+        <span class="spacer"></span>
+        <button type="button" class="btn" data-close>Cerrar</button>
+        <button type="submit" class="btn btn--gold">Asignar rol</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Auditoría -->
+  <dialog class="dlg" id="dlg-audit" aria-labelledby="audit-title">
+    <div class="dlg__inner">
+      <header class="dlg__head">
+        <h2 id="audit-title">Auditoría (últimos 200 movimientos)</h2>
+        <button type="button" class="x" data-close aria-label="Cerrar">&times;</button>
+      </header>
+      <div class="dlg__body"><ul class="feed feed--audit" id="audit-list"></ul></div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/invitados.js"></script>
+  <script src="../vendor/supabase.min.js"></script>
+  <script src="../vendor/qrcode.min.js"></script>
+  <script src="../js/acceso-logica.js"></script>
+  <script src="../js/pase-qr.js"></script>
+  <script src="admin.js"></script>
+  <script src="acceso-admin.js"></script>
+</body>
+</html>

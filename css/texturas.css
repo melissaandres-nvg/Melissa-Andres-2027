@@ -1,0 +1,118 @@
+/* =====================================================================
+   TEXTURAS DE LUJO · Barroco en relieve, lino fino y filigrana
+   ---------------------------------------------------------------------
+   Todo está dentro de la clase .tx (en <html> de index.html).
+   Para desactivarlas, quita class="tx" de esa etiqueta.
+   Ajusta intensidad y tamaño solo con estas variables.
+   ===================================================================== */
+:root {
+  --tx-lino: url("../assets/texturas/lino-fino.webp");
+  --tx-lino-opacidad: .5;
+  --tx-lino-tam: 760px auto;
+
+  --tx-barroco-img: url("../assets/texturas/barroco-relieve.webp");
+  --tx-barroco-img-opacidad: .6;
+  --tx-barroco-img-tam: 560px auto;
+
+  --tx-filigrana-img: url("../assets/texturas/filigrana-relieve.webp");
+  --tx-filigrana-img-opacidad: .55;
+  --tx-filigrana-img-tam: 620px auto;
+
+  --tx-barroco: url("../assets/texturas/barroco.svg");
+  --tx-barroco-oro: url("../assets/texturas/barroco-oro.svg");
+  --tx-barroco-opacidad: .6;
+  --tx-barroco-oro-opacidad: .09;
+  --tx-barroco-tam: 170px auto;
+
+  --tx-filigrana: url("../assets/texturas/filigrana.svg");
+  --tx-filigrana-ancho: 170px;
+  --tx-divisor: url("../assets/texturas/filigrana-divisor.svg");
+  --tx-divisor-ancho: min(78vw, 460px);
+
+  --tx-esquina: url("../assets/texturas/esquina-barroca.svg");
+  --tx-esquina-tam: 76px;
+}
+@media (min-width: 900px) {
+  :root { --tx-barroco-tam: 230px auto; --tx-filigrana-ancho: 210px; --tx-esquina-tam: 96px; }
+}
+
+/* ---------- Lino fino: base de papel de algodón en secciones claras ---------- */
+.tx .section:not(.section--count) { isolation: isolate; }
+.tx .section:not(.section--count)::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: var(--tx-lino); background-size: var(--tx-lino-tam);
+  opacity: var(--tx-lino-opacidad);
+}
+.tx .rsvp-form, .tx .bank {
+  background-image: linear-gradient(rgba(248, 245, 239, .8), rgba(248, 245, 239, .8)), var(--tx-filigrana-img);
+  background-size: auto, var(--tx-filigrana-img-tam);
+}
+
+/* ---------- Barroco en relieve: espacios laterales de iglesia y recepción ---------- */
+.tx #ceremonia::after, .tx #recepcion::after {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: var(--tx-barroco-img); background-size: var(--tx-barroco-img-tam);
+  background-position: center top;
+  opacity: var(--tx-barroco-img-opacidad);
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, rgba(0,0,0,.35) 14%, transparent 26%, transparent 74%, rgba(0,0,0,.35) 86%, #000 100%);
+  mask-image: linear-gradient(90deg, #000 0%, rgba(0,0,0,.35) 14%, transparent 26%, transparent 74%, rgba(0,0,0,.35) 86%, #000 100%);
+}
+/* Relieve dorado tono sobre tono en la cuenta regresiva */
+.tx .section--count { isolation: isolate; }
+.tx .section--count::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: var(--tx-barroco-oro); background-size: var(--tx-barroco-tam);
+  background-position: center;
+  opacity: var(--tx-barroco-oro-opacidad);
+}
+.tx .section--count .cd { background: rgba(37, 37, 37, .72); }
+
+/* ---------- Esquinas barrocas en la tarjeta de confirmación ---------- */
+.tx .rsvp-form { position: relative; }
+.tx .rsvp-form::before, .tx .rsvp-form::after {
+  content: ''; position: absolute; width: var(--tx-esquina-tam); height: var(--tx-esquina-tam);
+  background: var(--tx-esquina) no-repeat center / contain; pointer-events: none;
+}
+.tx .rsvp-form::before { top: -10px; left: -10px; }
+.tx .rsvp-form::after { bottom: -10px; right: -10px; transform: rotate(180deg); }
+
+/* ---------- Esquinas barrocas en los arcos de las fotos ---------- */
+.tx .venue__media .arch-frame { position: relative; }
+.tx .venue__media .arch-frame::before, .tx .venue__media .arch-frame::after {
+  content: ''; position: absolute; bottom: -12px; width: calc(var(--tx-esquina-tam) * .8); height: calc(var(--tx-esquina-tam) * .8);
+  background: var(--tx-esquina) no-repeat center / contain; pointer-events: none;
+}
+.tx .venue__media .arch-frame::before { left: -12px; transform: rotate(-90deg); }
+.tx .venue__media .arch-frame::after { right: -12px; transform: rotate(180deg); }
+
+/* ---------- Filigrana sobre los encabezados ---------- */
+.tx .sec-head::before {
+  content: ''; display: block; width: var(--tx-filigrana-ancho); aspect-ratio: 320 / 48;
+  margin: 0 auto 12px;
+  background: var(--tx-filigrana) no-repeat center / contain;
+}
+.tx .section--count .sec-head::before { filter: brightness(1.15); }
+
+/* ---------- Transición con filigrana en secciones sin marco floral ---------- */
+.tx #ceremonia, .tx #recepcion, .tx #galeria, .tx #honor {
+  background-image: var(--tx-divisor);
+  background-repeat: no-repeat;
+  background-position: center 30px;
+  background-size: var(--tx-divisor-ancho) auto;
+}
+.tx #recepcion { background-color: var(--tinte); }
+
+/* ---------- Filigrana en relieve: transición superior en secciones sin marco ---------- */
+.tx #honor::after, .tx #galeria::after {
+  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 220px; z-index: -1; pointer-events: none;
+  background-image: var(--tx-filigrana-img); background-size: var(--tx-filigrana-img-tam); background-position: center top;
+  opacity: var(--tx-filigrana-img-opacidad);
+  -webkit-mask-image: linear-gradient(#000, transparent); mask-image: linear-gradient(#000, transparent);
+}
+@media (max-width: 640px) {
+  :root { --tx-barroco-img-tam: 380px auto; --tx-filigrana-img-tam: 440px auto; --tx-lino-tam: 520px auto; }
+  .tx #ceremonia::after, .tx #recepcion::after {
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, transparent 12%, transparent 88%, #000 100%);
+    mask-image: linear-gradient(90deg, #000 0%, transparent 12%, transparent 88%, #000 100%);
+  }
+}

@@ -1,0 +1,2 @@
+Coloca aquí tu canción con el nombre boda.mp3 (o cambia la ruta en js/config.js > musica.archivo).
+Recomendado: MP3 de 128 kbps, menos de 5 MB, para que cargue rápido en celulares.
