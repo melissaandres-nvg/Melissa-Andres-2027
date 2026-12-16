@@ -669,6 +669,9 @@
       hint.textContent = left ? `${left} ${left === 1 ? 'pase quedará' : 'pases quedarán'} sin usar` : 'Todos los pases confirmados';
       $('[data-step="-1"]', form).disabled = n <= 1;
       $('[data-step="1"]', form).disabled = n >= P;
+      // «Confirmar los N pases» solo aparece cuando se bajó el número, para regresar a todos de un toque.
+      const all = $('[data-all]', form);
+      if (all) all.hidden = !left;
       setErr('personas', '');
     };
     if (hidden) {

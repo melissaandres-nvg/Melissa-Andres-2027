@@ -288,7 +288,7 @@ window.CONFIG = {
     titulo: '¿Nos acompañas?',
     mensaje: 'Por favor confirma tu asistencia. Al presionar el botón se abrirá WhatsApp con tu mensaje listo para enviar.',
     whatsapp: '525512345678',
-    fechaLimite: '2026-12-20T23:59:59-06:00',
+    fechaLimite: '2026-12-25T23:59:59-06:00',
     maxAcompanantes: 3,
     tituloMensaje: 'Confirmación de asistencia',
     mensajeCerrado: 'El periodo de confirmación ha concluido. Si necesitas comunicarte con nosotros, escríbenos directamente.'
