@@ -93,9 +93,9 @@ window.CONFIG = {
     etiqueta: 'Nuestra boda',
     // Imagen con los nombres (PNG/WebP transparente). Deja '' para usar texto.
     imagenNombres: 'assets/images/nombres.webp',
-    foto: 'assets/images/portada-manos.webp',
-    textoAlternativo: 'Melissa y Andrés frente a la escultura de manos rojas en forma de corazón',
-    enfoque: '50% 30%',
+    foto: 'assets/images/portada-mar.webp',
+    textoAlternativo: 'Melissa y Andrés en un mirador frente al mar al anochecer',
+    enfoque: '50% 25%',
     ciudad: 'Taxco de Alarcón, Gro.',
     indicador: 'Desliza'
   },
