@@ -187,7 +187,7 @@ window.CONFIG = {
     actividades: [
       { hora: '15:00', titulo: 'Misa', descripcion: 'Celebración del sacramento del matrimonio.', icono: 'iglesia' },
       { hora: '17:30', titulo: 'Recepción', descripcion: 'Bienvenida en Quinta Florida.', icono: 'estrella' },
-      { hora: '17:30', titulo: 'Cóctel de bienvenida', descripcion: 'Bebidas y bocadillos al atardecer.', icono: 'copa' },
+      { hora: '17:30', titulo: 'Cóctel de bienvenida', descripcion: 'Bebidas al atardecer.', icono: 'copa' },
       { hora: '18:30', titulo: 'Entrada de los novios', descripcion: 'Recibimos juntos a los recién casados.', icono: 'anillos' },
       { hora: '19:00', titulo: 'Primer baile', descripcion: 'El primer baile como esposos.', icono: 'corazon' },
       { hora: '20:30', titulo: 'Cena', descripcion: 'Menú de dos tiempos.', icono: 'cena' },
