@@ -155,6 +155,13 @@ window.INVITADOS = {
       padrino: true,
       saludo: 'Queridas',
       mensaje: 'Gracias por su cariño incondicional y por acompañarnos tan de cerca en la preparación de este día.'
+    },
+    damas: {
+      titulo: 'Nuestras damas de honor',
+      participacion: 'Damas de honor',
+      icono: 'ramo',
+      saludo: 'Queridas',
+      mensaje: 'Gracias por estar a nuestro lado en este día tan especial. Será un honor tenerlas junto a la novia en cada momento de nuestra boda.'
     }
   },
 
