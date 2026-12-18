@@ -7,7 +7,7 @@
      requieren confirmación real del servidor.
    Al publicar cambios en acceso.html o js/acceso.js, sube VERSION.
    ===================================================================== */
-const VERSION = 'acceso-v4';
+const VERSION = 'acceso-v5';
 const ARCHIVOS = [
   'acceso.html', 'regalos.html', 'css/acceso.css', 'js/acceso.js', 'js/acceso-logica.js',
   'js/config.js', 'js/invitados.js', 'vendor/supabase.min.js', 'vendor/jsQR.min.js',
