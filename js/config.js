@@ -210,7 +210,13 @@ window.CONFIG = {
       { src: 'assets/images/novios-04.webp', alt: 'Los novios mirándose en el mirador', orientacion: 'vertical' },
       { src: 'assets/images/novios-05.webp', alt: 'Beso de los novios bajo los árboles', orientacion: 'vertical' },
       { src: 'assets/images/novios-06.webp', alt: 'Los novios en el mirador frente a los acantilados', orientacion: 'horizontal' },
-      { src: 'assets/images/novios-07.webp', alt: 'Los novios frente a la escultura de manos rojas', orientacion: 'vertical' }
+      { src: 'assets/images/novios-07.webp', alt: 'Los novios frente a la escultura de manos rojas', orientacion: 'vertical' },
+      { src: 'assets/images/novios-08.webp', alt: 'Los novios celebrando con bengalas en alto', orientacion: 'vertical' },
+      { src: 'assets/images/novios-09.webp', alt: 'Beso de los novios en sus sillones blancos', orientacion: 'horizontal' },
+      { src: 'assets/images/novios-10.webp', alt: 'Los novios abrazados entre luces doradas', orientacion: 'vertical' },
+      { src: 'assets/images/novios-11.webp', alt: 'Los novios en su mesa con letras LOVE', orientacion: 'horizontal' },
+      { src: 'assets/images/novios-12.webp', alt: 'Beso de los novios frente al letrero iluminado', orientacion: 'vertical' },
+      { src: 'assets/images/novios-13.webp', alt: 'Los novios caminando entre bengalas', orientacion: 'horizontal' }
     ]
   },
 
