@@ -93,9 +93,9 @@ window.CONFIG = {
     etiqueta: 'Nuestra boda',
     // Imagen con los nombres (PNG/WebP transparente). Deja '' para usar texto.
     imagenNombres: 'assets/images/nombres.webp',
-    foto: 'assets/images/portada-mar.webp',
-    textoAlternativo: 'Melissa y Andrés en un mirador frente al mar al anochecer',
-    enfoque: '50% 25%',
+    foto: 'assets/images/portada-fiesta.webp',
+    textoAlternativo: 'Melissa y Andrés juntos, ella con vestido de novia de encaje y él con guayabera blanca',
+    enfoque: '50% 22%',
     ciudad: 'Taxco de Alarcón, Gro.',
     indicador: 'Desliza'
   },
