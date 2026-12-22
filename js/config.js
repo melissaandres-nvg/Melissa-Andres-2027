@@ -339,7 +339,7 @@ window.CONFIG = {
      ------------------------------------------------------------------ */
   datos: {
     modo: 'supabase',
-    capacidadEvento: 250,
+    capacidadEvento: 300,
     supabase: {
       url: 'https://dpmlflhgjbmxabdanvgb.supabase.co',
       // Clave PÚBLICA (rol anon). La seguridad la dan RLS y las funciones del servidor.
