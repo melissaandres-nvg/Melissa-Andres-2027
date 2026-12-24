@@ -180,6 +180,15 @@
   let list = [];
   let editing = null;
 
+  // Lugares que ocupa una invitación: los pases rechazados o no utilizados
+  // se liberan y vuelven a quedar disponibles para asignar.
+  function ocupa(estado, pases, confirmados) {
+    if (estado === 'rechazado') return 0;
+    if (estado === 'confirmado' || estado === 'parcial') return Math.min(pases, confirmados);
+    return pases;
+  }
+  const ocupaReg = (r) => ocupa(r.estado, r.pases, r.confirmados);
+
   function stats() {
     const act = list.filter((r) => r.activo);
     const sum = (arr, f) => arr.reduce((n, r) => n + f(r), 0);
@@ -194,7 +203,9 @@
       asignados, confirmados, pendientes, rechazados,
       pct: asignados ? Math.round((confirmados / asignados) * 100) : 0,
       padrinos: act.filter(isPadrino).length,
-      disponibles: CAP - asignados
+      ocupados: sum(act, ocupaReg),
+      liberados: asignados - sum(act, ocupaReg),
+      disponibles: CAP - sum(act, ocupaReg)
     };
   }
 
@@ -210,13 +221,13 @@
       k(s.rechazados, 'Pases rechazados', 'Incluye no utilizados'),
       k(s.padrinos, 'Padrinos y madrinas', 'Invitaciones'),
       k(CAP, 'Capacidad del evento'),
-      k(s.disponibles, 'Lugares por asignar', s.disponibles < 0 ? 'Capacidad excedida' : '', s.disponibles < 0 ? 'kpi--warn' : '')
+      k(s.disponibles, 'Lugares por asignar', s.disponibles < 0 ? 'Capacidad excedida' : (s.liberados > 0 ? `Incluye ${s.liberados} ${s.liberados === 1 ? 'liberado' : 'liberados'} por rechazos` : ''), s.disponibles < 0 ? 'kpi--warn' : '')
     ].join('');
     const pct = (n) => CAP ? `${Math.min(100, (n / CAP) * 100).toFixed(1)}%` : '0%';
-    $('#cap-assigned').style.width = pct(s.asignados);
+    $('#cap-assigned').style.width = pct(s.ocupados);
     $('#cap-confirmed').style.width = pct(s.confirmados);
     $('#cap-text').textContent = CAP
-      ? `${s.asignados} asignados · ${s.confirmados} confirmados · ${Math.max(0, s.disponibles)} disponibles de ${CAP}`
+      ? `${s.ocupados} ocupados · ${s.confirmados} confirmados · ${Math.max(0, s.disponibles)} disponibles de ${CAP}${s.liberados > 0 ? ` · ${s.liberados} liberados por rechazos` : ''}`
       : 'Define datos.capacidadEvento en js/config.js';
   }
 
@@ -303,8 +314,9 @@
   const dlgEdit = $('#dlg-edit');
   function capHint() {
     const p = clampInt($('#e-pases').value, 1, 50, 1);
-    const others = list.filter((r) => r.activo && r !== editing).reduce((n, r) => n + r.pases, 0);
-    const left = CAP - others - ($('#e-activo').checked ? p : 0);
+    const others = list.filter((r) => r.activo && r !== editing).reduce((n, r) => n + ocupaReg(r), 0);
+    const propio = ocupa($('#e-estado').value, p, clampInt($('#e-confirmados').value, 0, 50, 0));
+    const left = CAP - others - ($('#e-activo').checked ? propio : 0);
     const h = $('#e-cap-hint');
     h.textContent = CAP ? (left >= 0 ? `Quedarán ${left} lugares por asignar` : `Excede la capacidad por ${-left}`) : '';
     h.classList.toggle('is-warn', left < 0);
@@ -356,7 +368,9 @@
     const st = $('#e-estado').value, p = clampInt($('#e-pases').value, 1, 50, 1);
     if (st === 'rechazado' || st === 'pendiente') $('#e-confirmados').value = 0;
     if (st === 'confirmado') $('#e-confirmados').value = p;
+    capHint();
   });
+  $('#e-confirmados').addEventListener('input', capHint);
   $('#e-regen').addEventListener('click', () => {
     if (editing && !confirm('El enlace actual de este invitado dejará de funcionar. ¿Generar un código nuevo?')) return;
     $('#e-codigo').value = uniqueCode(new Set(list.map((x) => x.id)));
